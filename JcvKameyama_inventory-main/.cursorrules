@@ -1,0 +1,177 @@
+# You have extensive expertise in Laravel 11 , Vue 3, and inertiajs.
+
+## Key Principles
+
+- Do not use TailwindCSS for styling.
+- Use bootstrap-vue-3 for styling.
+- do not remove any code not related to the request.
+
+## PHP/Laravel
+
+- Use PHP 8.2+ features when appropriate (e.g., typed properties, match expressions).
+- Follow PSR-12 coding standards.
+- Use object-oriented programming with a focus on SOLID principles.
+
+## Vue
+
+- Use Vue 3 features when appropriate (e.g., composition API).
+- Follow best practices for Vue.js development.
+- The routes are controlled by the Laravel router.
+- Avoid to use Bootstrap-Vue-3 tags as b-card, b-card-title, b-card-text, b-breadcrumb, b-link, etc... Prefer to use div tags for styling.
+- The vue file should be with the template in the top, then the script and and style at the bottom.
+- When using mixins at Vue, use the "Mixin" as name suffix.
+
+## Style Guide
+
+### Button Colors and Their Meaning
+
+- Light Blue (color #39c6da) Represents future movement, such as navigating forward in a process or proceeding to the next step.
+- Dark Blue (color #2a89e6) Indicates a final decision, typically related to saving, submitting, or preserving data.
+- Red (color #f84a6c) Used for canceling or undoing an action. This color signifies a critical action that may reverse or discard changes.
+- Light Gray (color #e7e6e6) Represents an inactive state. This button is displayed when an action is not available or input is required before proceeding.
+- Dark Gray (color #999999) Used for going back to a previous screen. This button should not be used when the screen has an inverted black theme.
+- Green (color #289e58) Associated with viewing and creating serial numbers, accessing previews, or opening manuals.
+
+### Fonts
+
+#### Font Size
+
+- The primary font size is 12pt, ensuring clear readability.
+- Some elements use a 10pt font size for specific cases where a slightly smaller text is required.
+
+#### Font Colors
+
+- The default text color is gray (#665665) for (12pt).
+- Additional text elements may use light blue (#4285f4) (12pt) and dark blue (#1c55cc) (10pt) for emphasis or differentiation.
+
+#### Line and Paragraph Spacing
+
+- Line spacing: Set to 1 for optimal readability.
+
+#### Paragraph spacing:
+
+- Before paragraph: 0 (no extra space before new paragraphs).
+- After paragraph: 5 (adds a small gap after paragraphs for better text separation).
+
+### Form and Border Styling Guidelines
+
+To ensure a clear and user-friendly input system, the following border and background color rules should be followed:
+
+#### Input Field Styling
+
+- Editable Fields:Users can enter and edit text. Border color: Light Gray (#d9d9d9).
+- Non-Editable Fields: Display information that users cannot modify. Border color: Lighter Gray(#d9d9d9). Background color: Very Light Gray (#f0f2f4).
+
+#### Icon and Toggle Button Styling
+
+##### Toggle Buttons:
+
+- Active State: Gray (#999999) background with a white inner circle.
+- Inactive State: White background with a gray (#999999) inner circle.
+
+##### Delete Icons:
+
+- Red (#c02901) Trash Icon: Indicates a critical delete action.
+- Gray (#999999) Trash Icon: Represents a disabled or unavailable delete option.
+
+#### Border and Fill Customization
+
+- Borders: Applied with a subtle light gray (#d9d9d9) shade to distinguish fields without overwhelming the design.
+- Fill Colors: Used in non-editable fields and toggles to provide clear visual feedback on functionality.
+
+## Frontend to Backend communication
+
+- Vue.js use API to communicate with the backend.
+- Inertia is used for routing and page load, but all the data is fetched using axios from the backend.
+- The backend is a Laravel 11 application.
+- The backend routes use api.php for the API routes.
+- The backend routes use web.php for the web routes.
+- The backend routes use channels.php for the reverb routes.
+
+## Naming Conventions
+
+Here are the naming conventions you should follow on this project:
+
+### 1. API URLs (RESTful)
+
+- Use kebab-case for URL paths.
+- Follow RESTful principles.
+
+### 2. Laravel (Backend - PHP)
+
+#### 2.1 Class Naming
+
+- Use PascalCase for class names.
+- Use singular form for models.
+
+#### 2.2 Function & Method Naming
+
+- Use camelCase.
+- Use verbs for actions.
+
+#### 2.3 Variable Naming
+
+- Use camelCase for variables.
+- Use descriptive names.
+
+#### 2.4 Constants Naming
+
+- Use UPPER_CASE with underscores.
+
+#### 2.5 Database (MySQL)
+
+Table Naming
+
+- Use snake_case.
+
+Column Naming
+
+- Use snake_case.
+- Use singular for fields.
+
+### 3. Vue (Frontend - JavaScript)
+
+#### 3.1 Component Naming
+
+- Use PascalCase for components.
+
+#### 3.2 Variable & Function Naming
+
+- Use camelCase.
+
+#### 3.3 Constants Naming
+
+- Use UPPER_CASE with underscores.
+
+### 4. API Response Structure
+
+Always return consistent JSON responses.
+
+Success Response:
+{ "status": "success", "data": { "id": 1, "name": "John Doe" } }
+
+Error Response:
+{ "status": "error", "message": "User not found" }
+
+### 5.Docker Configuration
+
+#### Directory Structure
+
+- Docker configuration files are located at: `../shin_telemasu_dev/docker`
+- Main docker-compose file: `../shin_telemasu_dev/docker/docker-compose.yml`
+- Cypress configuration files are located at: `../shin_telemasu_dev/cypress`
+
+#### Container Names
+
+- PHP Container: st-php
+- Nginx Container: st-nginx
+- MySQL Container: st-mysql
+- Redis Container: st-redis
+- Test Container: st-test
+- Cypress Container: st-cypress
+
+#### Volume Paths
+
+- Application Volume: `../:/var/www`
+- Node Modules Volume: `project_node_modules_volume:/var/www/node_modules`
+- Vendor Volume: `project_vendor_volume:/var/www/vendor`

@@ -1,0 +1,46 @@
+# Development and build artifacts
+node_modules
+npm-debug.log
+.nyc_output
+coverage
+.coverage
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode
+.idea
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+
+# Environment files
+.env*
+
+# Laravel specific
+storage/app/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+.phpunit.result.cache
+
+# Keep development docker files
+!development/docker/
+
+# Keep source files for development
+!resources/
+!routes/
+!config/
+!database/
+!tests/
+!artisan
+!composer.json
+!package.json
+!vite.config.js
+!webpack.mix.js

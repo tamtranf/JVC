@@ -1,0 +1,70 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: development/Dockerfile
+    container_name: jcv_kameyama_inventory_app
+    ports:
+      - '8090:80' # Main application port
+      - '5173:5173' # Vite dev server port
+    volumes:
+      # Optimized volume mounts for Windows performance
+      - ..:/var/www:cached
+
+      # Exclude heavy directories from sync
+      - /var/www/node_modules
+      - /var/www/vendor
+      - /var/www/.git
+      - /var/www/storage/framework/cache
+      - /var/www/storage/framework/sessions
+      - /var/www/storage/framework/views
+
+      # Add back specific directories that need to be writable
+      - ../storage:/var/www/storage:cached
+      - ../storage/logs:/var/www/storage/logs:cached
+      - ../public/build:/var/www/public/build:cached
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=shin_telemasu
+      - DB_USERNAME=dev
+      - DB_PASSWORD=dev
+      - PHP_OPCACHE_ENABLE=1
+      - PHP_OPCACHE_MEMORY_CONSUMPTION=256
+      - PHP_OPCACHE_MAX_ACCELERATED_FILES=7963
+      - PHP_OPCACHE_REVALIDATE_FREQ=0
+    depends_on:
+      - mysql
+    networks:
+      - laravel_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: jcv_kameyama_inventory_mysql
+    ports:
+      - '3306:3306'
+    environment:
+      - MYSQL_DATABASE=shin_telemasu
+      - MYSQL_USER=dev
+      - MYSQL_PASSWORD=dev
+      - MYSQL_ROOT_PASSWORD=admin
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - laravel_network
+
+  adminer:
+    image: adminer
+    container_name: jcv_kameyama_inventory_adminer
+    ports:
+      - '8091:8080'
+    networks:
+      - laravel_network
+
+networks:
+  laravel_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
